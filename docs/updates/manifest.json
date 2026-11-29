@@ -1,0 +1,24 @@
+{
+  "version": "1.1.0",
+  "notes": "SynapGPU Desktop v1.1.0 - engine inference bawaan: Run/Load & Test memuat GGUF sungguhan, chat & benchmark langsung jalan tanpa Ollama/llama.cpp/LM Studio; drag & drop file ATAU folder; ekstensi apa pun terdeteksi; Download Model berfungsi di desktop (dialog Simpan-As native).",
+  "files": {
+    "windows": {
+      "url": "https://github.com/ARIKO13/SynapGPU/releases/latest/download/SynapGPU-windows.zip",
+      "sha256": "fbc006b65e784a02fae1dab335dff9159cb22bc7c16dac4e9d6778c2c21578ba",
+      "kind": "zip",
+      "name": "SynapGPU-windows.zip"
+    },
+    "macos": {
+      "url": "https://github.com/ARIKO13/SynapGPU/releases/latest/download/SynapGPU-macOS-1.1.0.zip",
+      "sha256": "",
+      "kind": "zip",
+      "name": "SynapGPU-macOS-1.1.0.zip"
+    },
+    "linux": {
+      "url": "https://github.com/ARIKO13/SynapGPU/releases/latest/download/SynapGPU-Linux-1.1.0.zip",
+      "sha256": "",
+      "kind": "zip",
+      "name": "SynapGPU-Linux-1.1.0.zip"
+    }
+  }
+}
