@@ -267,3 +267,21 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 36px; background: va
   .foot-grid { grid-template-columns: 1fr; }
   .step { grid-template-columns: 44px 1fr; }
 }
+
+/* Modal pilihan download */
+.dl-modal{position:fixed;inset:0;background:rgba(9,9,11,.72);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.dl-modal.hidden{display:none}
+.dl-card{position:relative;background:#18181b;border:1px solid #27272a;border-radius:16px;padding:1.6rem;max-width:430px;width:100%}
+.dl-card h3{margin:0 0 .35rem;font-size:1.25rem;color:#fafafa}
+.dl-sub{margin:0 0 1.1rem;color:#a1a1aa;font-size:.9rem}
+.dl-opt{display:flex;flex-direction:column;gap:2px;padding:.8rem 1rem;border:1px solid #27272a;border-radius:12px;margin-bottom:.6rem;text-decoration:none;transition:border-color .15s,background .15s}
+.dl-opt:hover{border-color:#52525b;background:rgba(255,255,255,.04)}
+.dl-opt.dl-primary{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08)}
+.dl-opt.dl-primary:hover{border-color:#10b981}
+.dl-name{font-weight:600;color:#fafafa}
+.dl-desc{font-size:.8rem;color:#a1a1aa}
+.dl-close{position:absolute;top:.7rem;right:.8rem;background:none;border:none;color:#a1a1aa;font-size:1.3rem;cursor:pointer;line-height:1}
+.dl-close:hover{color:#fafafa}
+.dl-hash{margin:.9rem 0 0;font-size:.78rem;color:#71717a}
+.dl-hash a{color:#a1a1aa}
+button.btn{font:inherit;cursor:pointer}

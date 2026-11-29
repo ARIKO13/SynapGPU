@@ -2032,3 +2032,15 @@ body.chat-dragging { user-select: none; -webkit-user-select: none; cursor: move;
   .chat-widget { right: 8px; bottom: 100px; width: calc(100vw - 16px); height: min(68vh, 460px); }
   .chat-hint { display: none; }
 }
+
+/* Lampiran file di chat */
+.chat-attach-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 6px}
+.chat-attach-list.hidden{display:none}
+.chat-attach-item{display:inline-flex;align-items:center;gap:6px}
+.chat-attach-item button{background:none;border:none;color:#e4e4e7;font-size:14px;line-height:1;cursor:pointer;padding:0 2px}
+.chat-attach-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#a1a1aa;background:rgba(255,255,255,.04);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-attach-chip.image{border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.chat-attach-chip.media{border-color:rgba(245,158,11,.4);color:#fcd34d}
+.chat-attach-btn svg{width:16px;height:16px}
+.btn-home{padding:.45rem .9rem;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#e4e4e7;text-decoration:none}
+.btn-home:hover{background:rgba(255,255,255,.08)}

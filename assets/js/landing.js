@@ -54,3 +54,14 @@
   show(0);
   arm();
 })();
+// Modal pilihan download (Server / MediaFire / OneDrive)
+(function () {
+  const modal = document.getElementById('dl-modal');
+  if (!modal) return;
+  const open = (e) => { if (e) e.preventDefault(); modal.classList.remove('hidden'); };
+  const close = () => modal.classList.add('hidden');
+  document.querySelectorAll('.js-download').forEach((b) => b.addEventListener('click', open));
+  modal.querySelector('.dl-close').addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();

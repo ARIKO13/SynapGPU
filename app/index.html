@@ -24,7 +24,8 @@
         </div>
       </div>
       <div class="header-right">
-        <a href="https://github.com/ARIKO13/SynapGPU/releases/latest" target="_blank" rel="noopener" class="btn btn-download" id="download-btn">
+        <a class="btn btn-home" href="../..">Home</a>
+        <a href="https://synapgpu.netlify.app/downloads/SynapGPU_v_1.0.0.exe" class="btn btn-download" id="download-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Download Desktop</span>
         </a>
@@ -421,8 +422,13 @@
         </div>
       </div>
       <div id="chat-error" class="chat-error hidden"></div>
+      <div id="chat-attach-list" class="chat-attach-list hidden"></div>
       <div class="chat-input-bar">
+        <button id="chat-attach-btn" class="btn btn-icon chat-attach-btn" title="Lampirkan file: teks dibaca langsung, gambar via model multimodal (Ollama), video/audio belum didukung model lokal" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
         <textarea id="chat-input" placeholder="Load a model first to chat…" rows="2" disabled></textarea>
+        <input id="chat-file-input" type="file" multiple hidden accept=".txt,.md,.markdown,.csv,.tsv,.json,.log,.xml,.yaml,.yml,.ini,.cfg,.conf,.py,.js,.ts,.jsx,.tsx,.css,.html,.htm,.java,.c,.h,.cpp,.hpp,.cs,.php,.rb,.go,.rs,.sh,.bat,.ps1,.sql,.srt,.vtt,.toml,image/*,video/*,audio/*">
         <button id="chat-send-btn" class="btn btn-primary btn-icon" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>

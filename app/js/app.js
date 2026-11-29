@@ -928,6 +928,8 @@ async function sendMessage() {
   if (state.chatMessages.length > MAX_CHAT) state.chatMessages = state.chatMessages.slice(-MAX_CHAT);
 
   input.value = '';
+  state.chatAttachments = [];
+  renderAttachList();
   $('#chat-error').classList.add('hidden');
   state.chatStreaming = true;
   renderChatMessages();
@@ -1535,7 +1537,7 @@ function renderChatMessages() {
   state.chatMessages.forEach((m) => {
     const isUser = m.role === 'user';
     const avatar = isUser ? USER_AVATAR : AI_AVATAR;
-    let content = escapeHtml(m.content);
+    let content = escapeHtml(m.content) + attachChipsHtml(m);
     if (m.streaming && !m.content) {
       content = '<span class="chat-thinking">thinking…</span>';
     } else if (m.streaming) {
@@ -1552,6 +1554,53 @@ function renderChatMessages() {
   });
   container.innerHTML = html;
   container.scrollTop = container.scrollHeight;
+}
+
+const TEXT_EXT = /\.(txt|md|markdown|csv|tsv|json|log|xml|yaml|yml|ini|cfg|conf|py|js|ts|jsx|tsx|css|html|htm|java|c|h|cpp|hpp|cs|php|rb|go|rs|sh|bat|ps1|sql|srt|vtt|toml)$/i;
+const MAX_ATTACH_CHARS = 6000;
+function addChatFiles(files) {
+  state.chatAttachments = state.chatAttachments || [];
+  for (const f of files) {
+    if (TEXT_EXT.test(f.name) || f.type.startsWith('text/') || f.type === 'application/json') {
+      const r = new FileReader();
+      r.onload = () => {
+        let t = String(r.result), cut = false;
+        if (t.length > MAX_ATTACH_CHARS) { t = t.slice(0, MAX_ATTACH_CHARS); cut = true; }
+        state.chatAttachments.push({ name: f.name, kind: 'text', text: t, cut });
+        renderAttachList();
+      };
+      r.readAsText(f.slice(0, 200 * 1024), 'utf-8');
+    } else if (f.type.startsWith('image/')) {
+      const r = new FileReader();
+      r.onload = () => { state.chatAttachments.push({ name: f.name, kind: 'image', dataUrl: String(r.result) }); renderAttachList(); };
+      r.readAsDataURL(f);
+    } else {
+      state.chatAttachments.push({ name: f.name, kind: 'media', mime: f.type || 'file' });
+      renderAttachList();
+    }
+  }
+}
+function renderAttachList() {
+  const list = $('#chat-attach-list'); if (!list) return;
+  const atts = state.chatAttachments || [];
+  list.classList.toggle('hidden', atts.length === 0);
+  list.innerHTML = atts.map((a, i) =>
+    `<span class="chat-attach-item chat-attach-chip ${a.kind}" title="${a.kind === 'text' ? 'Isi file dikirim ke model' : a.kind === 'image' ? 'Diproses jika model multimodal (Ollama)' : 'Model teks tidak bisa membaca tipe ini'}">${escapeHtml(a.name)}<button type="button" data-idx="${i}" aria-label="Hapus lampiran">&times;</button></span>`).join('');
+  list.querySelectorAll('button[data-idx]').forEach(b => b.addEventListener('click', () => {
+    state.chatAttachments.splice(Number(b.dataset.idx), 1); renderAttachList();
+  }));
+}
+function buildAttachmentPrompt(text, atts) {
+  let fullText = text;
+  for (const a of atts) if (a.kind === 'text') fullText += '\n\n[Berkas dilampirkan: ' + a.name + ']' + (a.cut ? ' (terpotong)' : '') + '\n' + a.text;
+  const media = atts.filter(a => a.kind === 'media').map(a => a.name + ' (' + (a.mime || 'file') + ')');
+  if (media.length) fullText += '\n\n[Lampiran tidak dapat dianalisis oleh model teks: ' + media.join(', ') + ']';
+  return fullText;
+}
+function attachChipsHtml(m) {
+  if (!m.attach || !m.attach.length) return '';
+  return '<div class="chat-attach-chips">' + m.attach.map(a =>
+    `<span class="chat-attach-chip ${a.kind}">${escapeHtml(a.name)}</span>`).join('') + '</div>';
 }
 
 function renderChatInput() {
@@ -1572,6 +1621,8 @@ function renderChatInput() {
     sendBtn.classList.remove('hidden');
     stopBtn.classList.add('hidden');
     sendBtn.disabled = !(webllmEngine || wllamaInstance) || !input.value.trim();
+    const attachBtn = $('#chat-attach-btn');
+    if (attachBtn) attachBtn.disabled = !(webllmEngine || wllamaInstance);
   }
 }
 
@@ -1932,6 +1983,12 @@ async function init() {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sendMessage(); }
   });
   $('#chat-send-btn').addEventListener('click', sendMessage);
+  const attachBtn = $('#chat-attach-btn');
+  const fileInput = $('#chat-file-input');
+  if (attachBtn && fileInput) {
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => { addChatFiles(fileInput.files); fileInput.value = ''; });
+  }
   $('#chat-stop-btn').addEventListener('click', stopChat);
   $('#clear-chat-btn').addEventListener('click', clearChat);
   $('#load-model-btn').addEventListener('click', loadWebLLM);
