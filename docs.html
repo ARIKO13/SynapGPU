@@ -51,6 +51,7 @@
             <strong>Server</strong>, <strong>MediaFire</strong>, atau <strong>OneDrive</strong>. File bernama
             <strong>SynapGPU_v_1.0.0.exe</strong>, disertai berkas <strong>SHA256SUMS.txt</strong> untuk verifikasi.
           </p>
+          <p>Versi <strong>macOS</strong> dan <strong>Linux</strong> (.zip) tersedia di bagian bawah modal yang sama.</p>
         </div>
       </div>
 
@@ -73,9 +74,11 @@
         <span class="step-n">3</span>
         <div>
           <h3>Verifikasi file (opsional, tapi disarankan)</h3>
-          <p>Bandingkan hash file yang berhasil diunduh dengan angka di <code>SHA256SUMS.txt</code> atau di catatan release:</p>
-          <pre><code>Get-FileHash .\SynapGPU-Setup-1.3.0.exe</code></pre>
-          <p>Hasilnya harus persis sama dengan yang tercantum di release. Beda satu karakter = jangan dijalankan.</p>
+          <p>Bandingkan hash file yang berhasil diunduh dengan angka di <code>SHA256SUMS.txt</code>:</p>
+          <pre><code>Windows : certutil -hashfile SynapGPU_v_1.0.0.exe SHA256
+macOS   : shasum -a 256 SynapGPU_v_1.0.0.exe
+Linux   : sha256sum SynapGPU_v_1.0.0.exe</code></pre>
+          <p>Hasilnya harus persis sama dengan yang tercantum di SHA256SUMS.txt. Beda satu karakter = jangan dijalankan.</p>
         </div>
       </div>
 
@@ -87,6 +90,11 @@
             Dobel-klik installer → ikuti wizard <strong>Next → Install → Finish</strong>.
             Shortcut dibuat di Start Menu (dan di desktop kalau dicentang). Versi portable:
             cukup ekstrak ZIP-nya lalu dobel-klik <code>SynapGPU.exe</code>.
+          </p>
+          <p>
+            macOS dan Linux: ekstrak ZIP-nya lalu jalankan biner <code>SynapGPU</code> (Linux: beri izin dulu
+            dengan <code>chmod +x SynapGPU</code>). Antarmuka terbuka di browser default dengan fitur yang sama.
+            Binernya Intel, di Mac Apple Silicon jalan lewat Rosetta.
           </p>
         </div>
       </div>
@@ -162,7 +170,7 @@
           <img src="assets/img/logo-128.png" alt="" />
           <strong>SynapGPU</strong>
         </div>
-        <p>Workbench LLM lokal untuk Windows. Model, dataset, training, dan chat, semua tinggal di komputermu.</p>
+        <p>Workbench LLM lokal untuk Windows, macOS, dan Linux. Model, dataset, training, dan chat, semua tinggal di komputermu.</p>
       </div>
       <div class="foot-col">
         <h4>Navigasi</h4>
@@ -178,7 +186,7 @@
       </div>
     </div>
     <div class="foot-base">
-      <span>&copy; 2026 ARIKO13 · SynapGPU</span>
+      <span>&copy; 2026 SynapGPU</span>
       <span>dibuat lokal · dijalankan lokal</span>
     </div>
   </div>
@@ -188,9 +196,9 @@
   <div class="dl-card">
     <button type="button" class="dl-close" aria-label="Tutup">&times;</button>
     <h3>Download SynapGPU</h3>
-    <p class="dl-sub">Semua mirror berisi file yang sama: <strong>SynapGPU_v_1.0.0.exe</strong> (15,5 MB)</p>
+    <p class="dl-sub">Windows: <strong>SynapGPU_v_1.0.0.exe</strong> (15,5 MB). Versi macOS dan Linux ada di bagian bawah.</p>
     <a class="dl-opt dl-primary" href="https://synapgpu.netlify.app/downloads/SynapGPU_v_1.0.0.exe">
-      <span class="dl-name">Server (ditanam di Netlify)</span>
+      <span class="dl-name">Server</span>
       <span class="dl-desc">Langsung dari situs ini, tercepat</span>
     </a>
     <a class="dl-opt" href="https://www.mediafire.com/file/pqa3riuqp0utnin/SynapGPU_v_1.0.0.exe/file" target="_blank" rel="noopener">
@@ -200,6 +208,15 @@
     <a class="dl-opt" href="https://1drv.ms/u/c/36403198d66b993b/IQCdNeKxkl_DT70PWCySyG42AWCSjhsShElDKpjyWdH52GM?e=OPfBG0" target="_blank" rel="noopener">
       <span class="dl-name">OneDrive</span>
       <span class="dl-desc">Mirror eksternal</span>
+    </a>
+    <div class="dl-divider">Versi sistem operasi lain (dari Server)</div>
+    <a class="dl-opt" href="https://synapgpu.netlify.app/downloads/SynapGPU-macOS-1.0.0.zip">
+      <span class="dl-name">macOS (.zip)</span>
+      <span class="dl-desc">Ekstrak, lalu jalankan biner SynapGPU</span>
+    </a>
+    <a class="dl-opt" href="https://synapgpu.netlify.app/downloads/SynapGPU-Linux-1.0.0.zip">
+      <span class="dl-name">Linux (.zip)</span>
+      <span class="dl-desc">Ekstrak, chmod +x, lalu jalankan biner SynapGPU</span>
     </a>
     <p class="dl-hash">Verifikasi SHA256: <a href="https://synapgpu.netlify.app/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>

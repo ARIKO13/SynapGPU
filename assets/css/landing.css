@@ -269,6 +269,7 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 36px; background: va
 }
 
 /* Modal pilihan download */
+.dl-divider{margin:.95rem 0 .45rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#71717a}
 .dl-modal{position:fixed;inset:0;background:rgba(9,9,11,.72);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}
 .dl-modal.hidden{display:none}
 .dl-card{position:relative;background:#18181b;border:1px solid #27272a;border-radius:16px;padding:1.6rem;max-width:430px;width:100%}
