@@ -55,13 +55,16 @@
   arm();
 })();
 // Modal pilihan download (Server / MediaFire / OneDrive)
-(function () {
+function wireDlModal() {
   const modal = document.getElementById('dl-modal');
-  if (!modal) return;
-  const open = (e) => { if (e) e.preventDefault(); modal.classList.remove('hidden'); };
+  if (!modal || modal.dataset.wired) return;
+  modal.dataset.wired = '1';
   const close = () => modal.classList.add('hidden');
-  document.querySelectorAll('.js-download').forEach((b) => b.addEventListener('click', open));
   modal.querySelector('.dl-close').addEventListener('click', close);
   modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-})();
+  document.querySelectorAll('.js-download').forEach((b) =>
+    b.addEventListener('click', (e) => { e.preventDefault(); modal.classList.remove('hidden'); }));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireDlModal);
+else wireDlModal();

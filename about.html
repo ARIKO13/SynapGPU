@@ -26,10 +26,7 @@
       <a href="donate.html">Donate</a>
     </nav>
     <div class="nav-right">
-      <a class="nav-gh" href="https://github.com/ARIKO13/SynapGPU" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      </a>
-      <a class="btn btn-white btn-sm" href="https://github.com/ARIKO13/SynapGPU/releases/latest" target="_blank" rel="noopener">Download</a>
+      <button type="button" class="btn btn-white btn-sm js-download">Download</button>
     </div>
     <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -94,7 +91,7 @@
         SynapGPU dibuat dan dirawat oleh <strong>ARIKO13</strong> (a.k.a. arushiko) sebagai proyek pribadi,
         dikerjakan di waktu luang, diuji di perangkat seadanya. Kalau aplikasi ini berguna dan mau
         mendukung pengembangannya, halamannya ada di <a href="donate.html">Donate</a>.
-        Masukan dan laporan bug diterima lewat <a href="https://github.com/ARIKO13/SynapGPU" target="_blank" rel="noopener">GitHub</a>.
+        Masukan dan laporan bug diterima lewat pesan di Sociabuzz (tautan ada di halaman Donate).
       </p>
     </div>
   </div>
@@ -120,8 +117,6 @@
       </div>
       <div class="foot-col">
         <h4>Eksternal</h4>
-        <a href="https://github.com/ARIKO13/SynapGPU" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/ARIKO13/SynapGPU/releases/latest" target="_blank" rel="noopener">Releases</a>
         <a href="https://sociabuzz.com/arushiko" target="_blank" rel="noopener">Sociabuzz</a>
       </div>
     </div>
@@ -132,6 +127,26 @@
   </div>
 </footer>
 
+<div id="dl-modal" class="dl-modal hidden" role="dialog" aria-modal="true" aria-label="Pilihan download">
+  <div class="dl-card">
+    <button type="button" class="dl-close" aria-label="Tutup">&times;</button>
+    <h3>Download SynapGPU</h3>
+    <p class="dl-sub">Semua mirror berisi file yang sama: <strong>SynapGPU_v_1.0.0.exe</strong> (15,5 MB)</p>
+    <a class="dl-opt dl-primary" href="https://synapgpu.netlify.app/downloads/SynapGPU_v_1.0.0.exe">
+      <span class="dl-name">Server (ditanam di Netlify)</span>
+      <span class="dl-desc">Langsung dari situs ini, tercepat</span>
+    </a>
+    <a class="dl-opt" href="https://www.mediafire.com/file/pqa3riuqp0utnin/SynapGPU_v_1.0.0.exe/file" target="_blank" rel="noopener">
+      <span class="dl-name">MediaFire</span>
+      <span class="dl-desc">Mirror eksternal</span>
+    </a>
+    <a class="dl-opt" href="https://1drv.ms/u/c/36403198d66b993b/IQCdNeKxkl_DT70PWCySyG42AWCSjhsShElDKpjyWdH52GM?e=OPfBG0" target="_blank" rel="noopener">
+      <span class="dl-name">OneDrive</span>
+      <span class="dl-desc">Mirror eksternal</span>
+    </a>
+    <p class="dl-hash">Verifikasi SHA256: <a href="https://synapgpu.netlify.app/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
+  </div>
+</div>
 <script src="assets/js/landing.js"></script>
 </body>
 </html>

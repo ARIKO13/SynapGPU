@@ -83,8 +83,8 @@ a { color: inherit; }
 }
 .btn-white { background: var(--white); color: #000; }
 .btn-white:hover { background: var(--silver); }
-.btn-ghost { border-color: var(--line-strong); color: var(--text); }
-.btn-ghost:hover { border-color: var(--silver); color: var(--white); }
+.btn-ghost { background: var(--white); border-color: var(--white); color: var(--ink); }
+.btn-ghost:hover { background: var(--silver); border-color: var(--silver); color: var(--ink); }
 .btn-sm { padding: 7px 14px; font-size: 13px; }
 
 .nav-burger {
