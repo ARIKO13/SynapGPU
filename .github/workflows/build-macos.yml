@@ -1,0 +1,88 @@
+name: Build SynapGPU macOS
+
+# Build macOS berjalan di repo publik karena runner macOS repo private
+# menunggu kuota terlalu lama. Source tetap di repo private: workflow ini
+# hanya men-checkout-nya saat build; kode tidak pernah dipublikasikan.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-macos-pub
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout source dari repo private
+        uses: actions/checkout@v4
+        with:
+          repository: ARIKO13/SynapGPU-src
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (tanpa pywebview, fallback browser)
+        working-directory: synapgpu-desktop
+        run: |
+          pip install -r requirements.txt
+          pip uninstall -y pywebview
+
+      - name: Build biner (onefile)
+        working-directory: synapgpu-desktop
+        run: |
+          pyinstaller --onefile --windowed --name SynapGPU \
+            --add-data "static:static" \
+            --icon icon.ico \
+            --hidden-import simple_websocket \
+            --hidden-import engineio.async_drivers.threading \
+            app.py --noconfirm --clean
+
+      - name: Smoke test (server internal jawab HTTP 200)
+        working-directory: synapgpu-desktop
+        run: |
+          ./dist/SynapGPU &
+          APP_PID=$!
+          ok=0
+          for i in $(seq 1 20); do
+            sleep 2
+            for p in $(seq 3000 3010); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$p/" || true)
+              if [ "$code" = "200" ]; then echo "HTTP 200 di port $p"; ok=1; break; fi
+            done
+            if [ "$ok" = "1" ]; then break; fi
+          done
+          kill $APP_PID 2>/dev/null || true
+          if [ "$ok" != "1" ]; then echo "Smoke test gagal: tidak ada HTTP 200"; exit 1; fi
+
+      - name: Zip + SHA256
+        working-directory: synapgpu-desktop
+        run: |
+          chmod +x dist/SynapGPU
+          cd dist && zip -q -r ../SynapGPU-macOS.zip SynapGPU && cd ..
+          shasum -a 256 SynapGPU-macOS.zip
+
+      - name: Publish ke release latest (aset Windows/Linux aman)
+        working-directory: synapgpu-desktop
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          VER=$(python3 -c "import re;print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('app.py').read()).group(1))")
+          FILE="SynapGPU-macOS-$VER.zip"
+          mv SynapGPU-macOS.zip "$FILE"
+          if gh release view latest --repo ARIKO13/SynapGPU > /dev/null 2>&1; then
+            gh release upload latest "$FILE" --repo ARIKO13/SynapGPU --clobber
+          else
+            gh release create latest "$FILE" --repo ARIKO13/SynapGPU \
+              --title "SynapGPU Desktop v$VER" \
+              --notes "Rilis lintas OS (Windows, macOS, Linux)."
+          fi
+          echo "Terupload: $FILE"
